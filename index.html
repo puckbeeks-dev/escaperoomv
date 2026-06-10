@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Telefoon</title>
+
+<style>
+body{
+background:#111;
+color:white;
+font-family:Arial;
+text-align:center;
+padding-top:30px;
+}
+
+#display{
+font-size:30px;
+margin-bottom:20px;
+height:40px;
+}
+
+.keypad{
+display:grid;
+grid-template-columns:repeat(3,80px);
+gap:10px;
+justify-content:center;
+}
+
+button{
+width:80px;
+height:80px;
+font-size:24px;
+border-radius:50%;
+border:none;
+}
+
+.call{
+background:green;
+color:white;
+}
+</style>
+</head>
+
+<body>
+
+<h2>Voer telefoonnummer in</h2>
+
+<div id="display"></div>
+
+<div class="keypad">
+<button onclick="add('1')">1</button>
+<button onclick="add('2')">2</button>
+<button onclick="add('3')">3</button>
+<button onclick="add('4')">4</button>
+<button onclick="add('5')">5</button>
+<button onclick="add('6')">6</button>
+<button onclick="add('7')">7</button>
+<button onclick="add('8')">8</button>
+<button onclick="add('9')">9</button>
+<button onclick="resetNum()">X</button>
+<button onclick="add('0')">0</button>
+<button class="call" onclick="callNumber()">📞</button>
+</div>
+
+<script>
+let nummer = "";
+
+function add(cijfer){
+nummer += cijfer;
+document.getElementById("display").innerText = nummer;
+}
+
+function resetNum(){
+nummer = "";
+document.getElementById("display").innerText = "";
+}
+
+function callNumber(){
+
+const juistNummer = "0619450543";
+
+if(nummer === juistNummer){
+window.location.href = "voicemail.html";
+}
+else{
+alert("Dit nummer bestaat niet.");
+}
+}
+</script>
+
+</body>
+</html>
